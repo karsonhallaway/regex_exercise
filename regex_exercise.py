@@ -42,6 +42,13 @@ def normalize_phones(records):
     
 
 # extract_dates(records) - Return all dates, regardless of format
+def extract_dates(records): 
+    dates = [] 
+    for record in records: 
+        match = re.search(r"Joined: (.*?)$", record) 
+        if match: 
+            dates.append(match.group(1)) 
+    return dates
 
 # Write a function that parses each record into a dictionary: {"name":...,"email":..., "phone":..., "joined":...}
 
@@ -49,3 +56,4 @@ def normalize_phones(records):
 print(extract_names(records)) 
 print(extract_emails(records))
 print(normalize_phones(records))
+print(extract_dates(records))
