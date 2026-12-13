@@ -1,4 +1,4 @@
-
+import re
 
 records = [
     "Name: Alice Johnson | Email: alice.j@gmail.com | Phone: (555) 123-4567 | Joined: 01/15/2023",
@@ -6,3 +6,23 @@ records = [
     "Name: Charlie Brown | Email: charlie@outlook.com | Phone: 555 111 2222 | Joined: 2023/07/01",
     "Name: Diana Prince | Email: diana.prince@company.co.uk | Phone: (555)444-3333 | Joined: 11/30/2023",
 ]
+
+# Tasks: write python functions using re   
+
+def extract_names(records): 
+    """Extract names from the list of records."""
+    names = []
+    for record in records:
+        match = re.search(r"Name: (.*?) \|", record)
+        if match:
+            names.append(match.group(1))
+    return names
+
+# extract_emails(records) - Return a list of email addresses
+
+# normalize_phones(records) - Return all phone numbers in XXX-XXX-XXXX format
+
+# extract_dates(records) - Return all dates, regardless of format
+
+# Write a function that parses each record into a dictionary: {"name":...,"email":..., "phone":..., "joined":...}
+
