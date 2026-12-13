@@ -28,6 +28,18 @@ def extract_emails(records):
     return emails
 
 # normalize_phones(records) - Return all phone numbers in XXX-XXX-XXXX format
+def normalize_phones(records):
+    clean_phone_numbers = []
+    for record in records:
+        match = re.search(r"Phone: (.*?) \|", record)
+        if match:
+            phone = match.group(1)
+            phone = re.sub(r"\D", "", phone)
+            if len(phone) == 10:
+                phone = f"{phone[:3]}-{phone[3:6]}-{phone[6:]}"
+            clean_phone_numbers.append(phone)
+    return clean_phone_numbers
+    
 
 # extract_dates(records) - Return all dates, regardless of format
 
@@ -36,3 +48,4 @@ def extract_emails(records):
 # Test Prints:
 print(extract_names(records)) 
 print(extract_emails(records))
+print(normalize_phones(records))
