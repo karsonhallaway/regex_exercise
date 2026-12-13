@@ -51,9 +51,26 @@ def extract_dates(records):
     return dates
 
 # Write a function that parses each record into a dictionary: {"name":...,"email":..., "phone":..., "joined":...}
+def parse_records(records): 
+    parsed_records = [] 
+    for record in records: 
+        name_match = re.search(r"Name: (.*?) \|", record) 
+        email_match = re.search(r"Email: (.*?) \|", record) 
+        phone_match = re.search(r"Phone: (.*?) \|", record)
+        joined_match = re.search(r"Joined: (.*?)$", record)
+        if name_match and email_match and phone_match and joined_match:
+            parsed_records.append({
+                "name": name_match.group(1),
+                "email": email_match.group(1),
+                "phone": phone_match.group(1),
+                "joined": joined_match.group(1)
+            })
+    return parsed_records 
+
 
 # Test Prints:
 print(extract_names(records)) 
 print(extract_emails(records))
 print(normalize_phones(records))
 print(extract_dates(records))
+print(parse_records(records))
