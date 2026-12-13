@@ -19,6 +19,13 @@ def extract_names(records):
     return names
 
 # extract_emails(records) - Return a list of email addresses
+def extract_emails(records):
+    emails = []
+    for record in records:
+        match = re.search(r"Email: (.*?) \|", record)
+        if match: 
+            emails.append(match.group(1))
+    return emails
 
 # normalize_phones(records) - Return all phone numbers in XXX-XXX-XXXX format
 
@@ -26,3 +33,6 @@ def extract_names(records):
 
 # Write a function that parses each record into a dictionary: {"name":...,"email":..., "phone":..., "joined":...}
 
+# Test Prints:
+print(extract_names(records)) 
+print(extract_emails(records))
